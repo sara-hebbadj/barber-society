@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barber Society | Premium Men's Grooming</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+        :root {
+            --bg-color: #080808; 
+            --text-main: #f0ede6; 
+            --accent: #d4af37; /* Premium Gold */
+            --dark-panel: #121212;
+            --border-color: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(8, 8, 8, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav .logo img {
+            height: 45px;
+        }
+
+        nav .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        nav .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn-book {
+            border: 1px solid var(--accent);
+            padding: 0.8rem 2rem;
+            color: var(--accent) !important;
+            border-radius: 0;
+            background: transparent;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .btn-book:hover {
+            background: var(--accent);
+            color: var(--bg-color) !important;
+        }
+
+        /* Premium Cinematic Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #080808 100%);
+        }
+
+        .hero-text {
+            flex: 1;
+            z-index: 2;
+            padding-top: 5rem;
+        }
+
+        .hero-text h1 {
+            font-size: 5vw;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #888;
+            max-width: 400px;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .hero-videos {
+            flex: 1;
+            position: relative;
+            height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .video-wrapper {
+            position: absolute;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(30%) contrast(1.1);
+        }
+
+        .vid-1 {
+            width: 280px;
+            height: 500px;
+            transform: rotate(-5deg) translateX(-80px);
+            z-index: 2;
+        }
+
+        .vid-2 {
+            width: 320px;
+            height: 580px;
+            transform: rotate(3deg) translateX(60px);
+            z-index: 1;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 8rem 5%;
+            background: var(--dark-panel);
+            position: relative;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .services-header h2 {
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            padding: 3rem 2rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: left;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .service-card p {
+            color: #777;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Legacy Sections Adjustments */
+        .gallery, .locations { padding: 8rem 5%; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .grid-item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: all 0.5s ease;
+        }
+        
+        .grid-item:hover img { filter: grayscale(0%); }
+
+        .location-cards {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            padding: 3rem;
+            background: var(--dark-panel);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .card h3 { color: var(--accent); font-size: 2rem; margin-bottom: 1rem; }
+        .card p { color: #888; margin-bottom: 0.5rem; }
+
+        footer {
+            text-align: center;
+            padding: 4rem;
+            background: #000;
+            border-top: 1px solid #111;
+        }
+
+        @media (max-width: 968px) {
+            .hero { flex-direction: column; text-align: center; justify-content: center; padding-top: 8rem; }
+            .hero-text p { margin: 0 auto 3rem auto; }
+            .hero-videos { height: 50vh; width: 100%; margin-top: 2rem; }
+            .vid-1, .vid-2 { width: 200px; height: 350px; }
+            nav .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/ba607253-3ecb-4387-b434-f6c6d05c221d.png" alt="Barber Society Logo">
+        </div>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#gallery">Craft</a>
+            <a href="#locations">Locations</a>
+            <a href="#booking" class="btn-book">Reserve Chair</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text gsap-hero-text">
+            <h1>The <br><span>Society</span><br> Standard.</h1>
+            <p>Dubai's premier destination for gentlemen. Precision grooming, exclusive atmosphere, and unmatched mastery.</p>
+            <a href="#booking" class="btn-book">Book Your Experience</a>
+        </div>
+        
+        <div class="hero-videos">
+            <div class="video-wrapper vid-1 gsap-vid-1">
+                <video autoplay muted loop playsinline>
+                    <source src="bs1.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="video-wrapper vid-2 gsap-vid-2">
+                <video autoplay muted loop playsinline>
+                    <source src="bs2.mp4?width=720&hash=8b584ebbc4eb8e3f421f14ec042b78ce13b632fa" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="services-header gsap-fade-up">
+            <h2>Our Services</h2>
+            <p style="color: #777; font-family: 'Montserrat';">Tailored grooming for the modern gentleman.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card gsap-service">
+                <h3>Haircut</h3>
+                <p>Precision cuts, skin fades, and classic styling tailored to your head shape and personal aesthetic.</p>
+            </div>
+            <div class="service-card gsap-service">
+                <h3>Beard Trim</h3>
+                <p>Expert sculpting, lining, and hot towel treatments to keep your facial hair looking sharp and healthy.</p>
+            </div>
+            <div class="service-card gsap-service">
+                <h3>Facials</h3>
+                <p>Deep cleansing, exfoliation, and hydration treatments designed specifically for men's skin.</p>
+            </div>
+            <div class="service-card gsap-service">
+                <h3>Manicure & Pedicure</h3>
+                <p>Detailed nail care, cuticle work, and hand/foot hydration for a completely polished look.</p>
+            </div>
+            <div class="service-card gsap-service">
+                <h3>Threading & Waxing</h3>
+                <p>Precise hair removal for eyebrows, ears, and nose to ensure clean lines and a flawless finish.</p>
+            </div>
+            <div class="service-card gsap-service">
+                <h3>Massages</h3>
+                <p>Relieve tension and stress with our targeted head, neck, and shoulder massage treatments.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div class="services-header gsap-fade-up">
+            <h2>The Craft</h2>
+        </div>
+        <div class="grid">
+            <div class="grid-item gsap-gallery">
+                <img src="https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/5ea6f8e4-3990-432f-a144-17e4212adf69.png" alt="Craft">
+            </div>
+            <div class="grid-item gsap-gallery">
+                <img src="https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/c5ae4131-e8bf-4ca5-8f48-98d4e485b0b3.png" alt="Craft">
+            </div>
+            <div class="grid-item gsap-gallery">
+                <img src="https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/0f639924-fef6-4889-a8de-a1d4758c4f34.png" alt="Craft">
+            </div>
+            <div class="grid-item gsap-gallery">
+                <img src="https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/b47c4fdb-e5ea-4d19-95c3-ba904b1ef328.png" alt="Craft">
+            </div>
+        </div>
+    </section>
+
+    <section id="locations" class="locations" style="background: var(--bg-color);">
+        <div class="services-header gsap-fade-up">
+            <h2>Societies</h2>
+        </div>
+        <div class="location-cards">
+            <div class="card gsap-loc">
+                <h3>Al Warqa</h3>
+                <p>Al Warqa 1, Dubai</p>
+                <p style="color: var(--accent); margin-top: 1rem;">+971 50 526 8577</p>
+            </div>
+            <div class="card gsap-loc">
+                <h3>Al Qusais</h3>
+                <p>13 Baghdad Street</p>
+                <p style="color: var(--accent); margin-top: 1rem;">+971 52 808 9921</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <img src="https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/ba607253-3ecb-4387-b434-f6c6d05c221d.png" alt="Logo" style="height: 60px; opacity: 0.3; margin-bottom: 2rem;">
+        <p style="color: #444; font-size: 0.8rem; letter-spacing: 2px;">&copy; 2026 BARBER SOCIETY DUBAI. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Timeline
+        const tl = gsap.timeline();
+        
+        tl.from('.gsap-hero-text h1', {
+            y: 100,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power4.out",
+            skewY: 5
+        })
+        .from('.gsap-hero-text p', {
+            y: 20,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out"
+        }, "-=0.8")
+        .from('.gsap-hero-text .btn-book', {
+            y: 20,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out"
+        }, "-=0.6")
+        .from('.gsap-vid-1', {
+            x: -100,
+            y: 50,
+            rotation: -15,
+            opacity: 0,
+            duration: 1.5,
+            ease: "power3.out"
+        }, "-=1")
+        .from('.gsap-vid-2', {
+            x: 100,
+            y: -50,
+            rotation: 15,
+            opacity: 0,
+            duration: 1.5,
+            ease: "power3.out"
+        }, "-=1.2");
+
+        // Hover Effect for Videos
+        const vid1 = document.querySelector('.vid-1');
+        const vid2 = document.querySelector('.vid-2');
+
+        vid1.addEventListener('mouseenter', () => gsap.to(vid1, {scale: 1.05, zIndex: 10, duration: 0.4}));
+        vid1.addEventListener('mouseleave', () => gsap.to(vid1, {scale: 1, zIndex: 2, duration: 0.4}));
+        
+        vid2.addEventListener('mouseenter', () => gsap.to(vid2, {scale: 1.05, zIndex: 10, duration: 0.4}));
+        vid2.addEventListener('mouseleave', () => gsap.to(vid2, {scale: 1, zIndex: 1, duration: 0.4}));
+
+        // General Fade Up Headers
+        gsap.utils.toArray('.gsap-fade-up').forEach(header => {
+            gsap.from(header, {
+                scrollTrigger: {
+                    trigger: header,
+                    start: 'top 80%'
+                },
+                y: 40,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+        });
+
+        // Services Stagger
+        gsap.from('.gsap-service', {
+            scrollTrigger: {
+                trigger: '.services-grid',
+                start: 'top 75%'
+            },
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: "back.out(1.2)"
+        });
+
+        // Gallery Stagger
+        gsap.from('.gsap-gallery', {
+            scrollTrigger: {
+                trigger: '.grid',
+                start: 'top 75%'
+            },
+            scale: 0.9,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.1,
+            ease: "power2.out"
+        });
+
+        // Location Cards
+        gsap.from('.gsap-loc', {
+            scrollTrigger: {
+                trigger: '.location-cards',
+                start: 'top 80%'
+            },
+            y: 30,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out"
+        });
+    </script>
+</body>
+</html>
