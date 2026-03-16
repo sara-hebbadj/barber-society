@@ -13,14 +13,13 @@
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
 
         :root {
-            /* Masculine Palette: Black, White, Golds, Browns, Oranges */
-            --bg-color: #0d0a08; /* Very dark warm black/brown */
-            --text-main: #ffffff; /* Crisp white */
-            --text-muted: #b5aba1; /* Warm off-white/gray */
-            --accent-gold: #d4af37; /* Premium Gold */
-            --accent-orange: #c04c15; /* Burnt masculine orange */
-            --panel-brown: #1c1410; /* Deep brown panel background */
-            --border-color: #36251b; /* Subtle brown border */
+            var(--bg-color): #0d0a08; 
+            --text-main: #ffffff; 
+            --text-muted: #b5aba1; 
+            --accent-gold: #d4af37; 
+            --accent-orange: #c04c15; 
+            --panel-brown: #1c1410; 
+            --border-color: #36251b; 
         }
 
         * {
@@ -30,6 +29,7 @@
         }
 
         body {
+            background-color: #0d0a08; /* Fallback for variable */
             background-color: var(--bg-color);
             color: var(--text-main);
             font-family: 'Montserrat', sans-serif;
@@ -100,7 +100,7 @@
 
         .btn-book:hover {
             background: var(--accent-gold);
-            color: var(--bg-color) !important;
+            color: #0d0a08 !important;
             box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
         }
 
@@ -132,7 +132,7 @@
             justify-content: space-between;
             padding: 0 5%;
             position: relative;
-            background: radial-gradient(circle at top left, var(--panel-brown) 0%, var(--bg-color) 80%);
+            background: radial-gradient(circle at top left, var(--panel-brown) 0%, #0d0a08 80%);
         }
 
         .hero-text {
@@ -176,9 +176,9 @@
         .video-wrapper {
             width: 380px;
             height: 650px;
-            border-radius: 8px; /* Smooth elegant curves */
+            border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 40px 80px rgba(0,0,0,0.95); /* Deep cinematic shadow */
+            box-shadow: 0 40px 80px rgba(0,0,0,0.95);
             position: relative;
             z-index: 2;
         }
@@ -192,7 +192,7 @@
         /* Clean Services List */
         .services {
             padding: 10rem 5%;
-            background: var(--bg-color);
+            background: #0d0a08;
         }
 
         .section-header {
@@ -225,6 +225,9 @@
             border-bottom: 1px solid var(--border-color);
             transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
             cursor: default;
+            /* Added explicit opacity and transform base for GSAP safety */
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .service-row:first-child { border-top: 1px solid var(--border-color); }
@@ -307,7 +310,7 @@
         }
 
         .location-card {
-            background: var(--bg-color);
+            background: #0d0a08;
             border-radius: 8px;
             overflow: hidden;
             box-shadow: 0 20px 40px rgba(0,0,0,0.5);
@@ -359,7 +362,7 @@
         .booking-cta {
             padding: 10rem 5%;
             text-align: center;
-            background: linear-gradient(to bottom, var(--panel-brown), var(--bg-color));
+            background: linear-gradient(to bottom, var(--panel-brown), #0d0a08);
         }
 
         .booking-cta h2 {
@@ -404,6 +407,7 @@
             .service-row { flex-direction: column; text-align: left; padding: 2rem 0; }
             .service-row h3 { margin-bottom: 1rem; }
             .video-banner-content h2 { font-size: 2.5rem; }
+            .booking-cta h2 { font-size: 3rem; }
         }
     </style>
 </head>
@@ -545,7 +549,7 @@
 
         gsap.registerPlugin(ScrollTrigger);
 
-        // 2. HERO ANIMATIONS (Ultra-smooth Easings)
+        // 2. HERO ANIMATIONS
         const tl = gsap.timeline();
         
         tl.from('.gsap-hero-text h1', {
@@ -574,47 +578,56 @@
             ease: "expo.out"
         }, "-=1.5");
 
-        // 3. SCROLLTRIGGER ANIMATIONS
+        // 3. SCROLLTRIGGER ANIMATIONS (Fixed to ensure they always show up)
 
-        // General Fade Up Headers
+        // Headers
         gsap.utils.toArray('.gsap-fade-up').forEach(header => {
-            gsap.from(header, {
+            gsap.fromTo(header, 
+                { y: 50, opacity: 0 },
+                {
+                    scrollTrigger: {
+                        trigger: header,
+                        start: 'top 85%'
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 1.2,
+                    ease: "expo.out"
+                }
+            );
+        });
+
+        // Services Rows Stagger Fix (fromTo prevents opacity bugs)
+        gsap.fromTo('.gsap-row', 
+            { y: 40, opacity: 0 },
+            {
                 scrollTrigger: {
-                    trigger: header,
+                    trigger: '.services-list',
                     start: 'top 85%'
                 },
-                y: 50,
-                opacity: 0,
+                y: 0,
+                opacity: 1,
                 duration: 1.2,
+                stagger: 0.15,
+                ease: "power3.out"
+            }
+        );
+
+        // Location Cards
+        gsap.fromTo('.gsap-loc', 
+            { y: 50, opacity: 0 },
+            {
+                scrollTrigger: {
+                    trigger: '.location-grid',
+                    start: 'top 85%'
+                },
+                y: 0,
+                opacity: 1,
+                duration: 1.5,
+                stagger: 0.2,
                 ease: "expo.out"
-            });
-        });
-
-        // Services Rows Stagger
-        gsap.from('.gsap-row', {
-            scrollTrigger: {
-                trigger: '.services-list',
-                start: 'top 80%'
-            },
-            y: 40,
-            opacity: 0,
-            duration: 1.2,
-            stagger: 0.15,
-            ease: "power3.out"
-        });
-
-        // Location Cards Stagger
-        gsap.from('.gsap-loc', {
-            scrollTrigger: {
-                trigger: '.location-grid',
-                start: 'top 85%'
-            },
-            y: 50,
-            opacity: 0,
-            duration: 1.5,
-            stagger: 0.2,
-            ease: "expo.out"
-        });
+            }
+        );
 
         // Parallax Effect for Banner Video
         gsap.to('.parallax-video', {
@@ -628,7 +641,7 @@
             }
         });
 
-        // Nav Hide/Show on Scroll for a cleaner feel
+        // Nav Hide/Show on Scroll
         let lastScrollY = window.scrollY;
         const nav = document.querySelector('nav');
         
@@ -639,6 +652,11 @@
                 nav.style.transform = 'translateY(0)';
             }
             lastScrollY = window.scrollY;
+        });
+
+        // Refresh triggers just in case formatting shifted after load
+        window.addEventListener("load", () => {
+            ScrollTrigger.refresh();
         });
     </script>
 </body>
