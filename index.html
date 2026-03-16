@@ -4,17 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Barber Society | Premium Men's Grooming</title>
+    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
 
         :root {
-            --bg-color: #080808; 
-            --text-main: #f0ede6; 
-            --accent: #d4af37; /* Premium Gold */
-            --dark-panel: #121212;
-            --border-color: #2a2a2a;
+            /* Masculine Palette: Black, White, Golds, Browns, Oranges */
+            --bg-color: #0d0a08; /* Very dark warm black/brown */
+            --text-main: #ffffff; /* Crisp white */
+            --text-muted: #b5aba1; /* Warm off-white/gray */
+            --accent-gold: #d4af37; /* Premium Gold */
+            --accent-orange: #c04c15; /* Burnt masculine orange */
+            --panel-brown: #1c1410; /* Deep brown panel background */
+            --border-color: #36251b; /* Subtle brown border */
         }
 
         * {
@@ -28,7 +34,15 @@
             color: var(--text-main);
             font-family: 'Montserrat', sans-serif;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
+
+        /* Lenis Smooth Scroll Setup */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        .lenis.lenis-scrolling iframe { pointer-events: none; }
 
         h1, h2, h3, h4, .serif {
             font-family: 'Playfair Display', serif;
@@ -44,14 +58,13 @@
             justify-content: space-between;
             align-items: center;
             z-index: 100;
-            background: rgba(8, 8, 8, 0.8);
-            backdrop-filter: blur(15px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(13, 10, 8, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            transition: transform 0.4s ease;
         }
 
-        nav .logo img {
-            height: 45px;
-        }
+        nav .logo img { height: 45px; }
 
         nav .nav-links {
             display: flex;
@@ -69,25 +82,49 @@
             transition: color 0.3s;
         }
 
-        nav .nav-links a:hover {
-            color: var(--accent);
-        }
+        nav .nav-links a:hover { color: var(--accent-orange); }
 
         .btn-book {
-            border: 1px solid var(--accent);
+            border: 1px solid var(--accent-gold);
             padding: 0.8rem 2rem;
-            color: var(--accent) !important;
-            border-radius: 0;
+            color: var(--accent-gold) !important;
             background: transparent;
-            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            transition: all 0.4s ease;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: 600;
         }
 
         .btn-book:hover {
-            background: var(--accent);
+            background: var(--accent-gold);
             color: var(--bg-color) !important;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
         }
 
-        /* Premium Cinematic Hero */
+        .btn-solid {
+            background: linear-gradient(135deg, var(--accent-orange), #9e3d10);
+            color: var(--text-main) !important;
+            padding: 1.2rem 3rem;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 10px 20px rgba(192, 76, 21, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-solid:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(192, 76, 21, 0.5);
+            background: linear-gradient(135deg, #e05819, var(--accent-orange));
+        }
+
+        /* Hero */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -95,196 +132,278 @@
             justify-content: space-between;
             padding: 0 5%;
             position: relative;
-            overflow: hidden;
-            background: radial-gradient(circle at center, #1a1a1a 0%, #080808 100%);
+            background: radial-gradient(circle at top left, var(--panel-brown) 0%, var(--bg-color) 80%);
         }
 
         .hero-text {
             flex: 1;
-            z-index: 2;
+            z-index: 5;
             padding-top: 5rem;
+            max-width: 650px;
         }
 
         .hero-text h1 {
-            font-size: 5vw;
+            font-size: 5.5vw;
             line-height: 1.1;
             margin-bottom: 1.5rem;
             text-transform: uppercase;
             letter-spacing: -1px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
         }
 
         .hero-text h1 span {
-            color: var(--accent);
+            color: var(--accent-orange);
             font-style: italic;
         }
 
         .hero-text p {
             font-size: 1.1rem;
-            color: #888;
-            max-width: 400px;
+            color: var(--text-muted);
             margin-bottom: 3rem;
-            line-height: 1.6;
-            font-weight: 300;
+            line-height: 1.8;
+            font-weight: 400;
         }
 
-        .hero-videos {
+        .hero-visuals {
             flex: 1;
-            position: relative;
-            height: 70vh;
             display: flex;
-            justify-content: center;
+            justify-content: flex-end;
             align-items: center;
-            z-index: 1;
+            padding-top: 4rem;
+            position: relative;
         }
 
         .video-wrapper {
-            position: absolute;
-            border-radius: 10px;
+            width: 380px;
+            height: 650px;
+            border-radius: 8px; /* Smooth elegant curves */
             overflow: hidden;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
-            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.95); /* Deep cinematic shadow */
+            position: relative;
+            z-index: 2;
         }
 
         .video-wrapper video {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: grayscale(30%) contrast(1.1);
         }
 
-        .vid-1 {
-            width: 280px;
-            height: 500px;
-            transform: rotate(-5deg) translateX(-80px);
-            z-index: 2;
-        }
-
-        .vid-2 {
-            width: 320px;
-            height: 580px;
-            transform: rotate(3deg) translateX(60px);
-            z-index: 1;
-        }
-
-        /* Services Section */
+        /* Clean Services List */
         .services {
-            padding: 8rem 5%;
-            background: var(--dark-panel);
-            position: relative;
+            padding: 10rem 5%;
+            background: var(--bg-color);
         }
 
-        .services-header {
+        .section-header {
             text-align: center;
-            margin-bottom: 5rem;
+            margin-bottom: 6rem;
         }
 
-        .services-header h2 {
-            font-size: 3.5rem;
-            color: var(--accent);
+        .section-header h2 {
+            font-size: 4rem;
+            color: var(--text-main);
             margin-bottom: 1rem;
         }
+        
+        .section-header h2 span {
+            color: var(--accent-gold);
+            font-style: italic;
+        }
 
-        .services-grid {
+        .services-list {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-row {
+            display: flex;
+            align-items: flex-start;
+            padding: 3.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: default;
+        }
+
+        .service-row:first-child { border-top: 1px solid var(--border-color); }
+
+        .service-row h3 {
+            flex: 1;
+            font-size: 2.2rem;
+            color: var(--text-main);
+            transition: color 0.4s ease;
+        }
+
+        .service-row p {
+            flex: 1.5;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .service-row:hover {
+            padding-left: 2rem;
+            padding-right: 2rem;
+            background: linear-gradient(90deg, transparent, rgba(28, 20, 16, 0.8), transparent);
+            border-bottom-color: var(--accent-orange);
+        }
+
+        .service-row:hover h3 {
+            color: var(--accent-orange);
+        }
+
+        /* Parallax Video Banner */
+        .video-banner {
+            position: relative;
+            height: 70vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-banner video {
+            position: absolute;
+            top: -20%;
+            left: 0;
+            width: 100%;
+            height: 140%;
+            object-fit: cover;
+            z-index: 1;
+            filter: brightness(0.5) sepia(0.3) hue-rotate(-20deg) contrast(1.2); 
+        }
+
+        .video-banner-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(13, 10, 8, 0.6);
+            padding: 3rem 6rem;
+            backdrop-filter: blur(5px);
+            border-radius: 4px;
+        }
+
+        .video-banner-content h2 {
+            font-size: 4rem;
+            color: var(--text-main);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Locations */
+        .locations { 
+            padding: 10rem 5%; 
+            background: var(--panel-brown);
+        }
+
+        .location-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 4rem;
             max-width: 1200px;
             margin: 0 auto;
         }
 
-        .service-card {
-            padding: 3rem 2rem;
-            border: 1px solid var(--border-color);
+        .location-card {
             background: var(--bg-color);
-            text-align: center;
-            transition: all 0.4s ease;
-            position: relative;
+            border-radius: 8px;
             overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
 
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 2px;
-            background: var(--accent);
-            transform: scaleX(0);
-            transition: transform 0.4s ease;
-            transform-origin: left;
-        }
-
-        .service-card:hover {
+        .location-card:hover {
             transform: translateY(-10px);
-            border-color: rgba(212, 175, 55, 0.3);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
         }
 
-        .service-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .service-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            letter-spacing: 1px;
-        }
-
-        .service-card p {
-            color: #777;
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        /* Legacy Sections Adjustments */
-        .gallery, .locations { padding: 8rem 5%; }
-        
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-        
-        .grid-item img {
+        .map-container {
             width: 100%;
-            height: 400px;
-            object-fit: cover;
-            filter: grayscale(100%);
-            transition: all 0.5s ease;
-        }
-        
-        .grid-item:hover img { filter: grayscale(0%); }
-
-        .location-cards {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
+            height: 300px;
+            background: #000;
         }
 
-        .card {
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: invert(90%) hue-rotate(180deg) contrast(1.2) sepia(0.2);
+        }
+
+        .location-info {
             padding: 3rem;
-            background: var(--dark-panel);
-            border: 1px solid var(--border-color);
             text-align: center;
-            width: 100%;
-            max-width: 450px;
         }
 
-        .card h3 { color: var(--accent); font-size: 2rem; margin-bottom: 1rem; }
-        .card p { color: #888; margin-bottom: 0.5rem; }
+        .location-info h3 { 
+            color: var(--accent-gold); 
+            font-size: 2rem; 
+            margin-bottom: 0.5rem; 
+        }
 
+        .location-info p { 
+            color: var(--text-muted); 
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .location-info .phone {
+            color: var(--accent-orange);
+            font-weight: 700;
+            margin-top: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        /* Booking CTA */
+        .booking-cta {
+            padding: 10rem 5%;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--panel-brown), var(--bg-color));
+        }
+
+        .booking-cta h2 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .booking-cta p {
+            color: var(--text-muted);
+            margin-bottom: 3.5rem;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
         footer {
             text-align: center;
             padding: 4rem;
-            background: #000;
-            border-top: 1px solid #111;
+            background: #050403;
+            border-top: 1px solid var(--border-color);
         }
+
+        footer img {
+            opacity: 0.5;
+            transition: opacity 0.4s ease;
+            height: 50px;
+            margin-bottom: 2rem;
+        }
+
+        footer img:hover { opacity: 1; }
 
         @media (max-width: 968px) {
             .hero { flex-direction: column; text-align: center; justify-content: center; padding-top: 8rem; }
+            .hero-text { max-width: 100%; }
             .hero-text p { margin: 0 auto 3rem auto; }
-            .hero-videos { height: 50vh; width: 100%; margin-top: 2rem; }
-            .vid-1, .vid-2 { width: 200px; height: 350px; }
+            .hero-visuals { padding-top: 2rem; justify-content: center; width: 100%; }
+            .video-wrapper { width: 100%; max-width: 350px; height: 500px; }
             nav .nav-links { display: none; }
+            .service-row { flex-direction: column; text-align: left; padding: 2rem 0; }
+            .service-row h3 { margin-bottom: 1rem; }
+            .video-banner-content h2 { font-size: 2.5rem; }
         }
     </style>
 </head>
@@ -296,7 +415,7 @@
         </div>
         <div class="nav-links">
             <a href="#services">Services</a>
-            <a href="#gallery">Craft</a>
+            <a href="#vibe">Mastery</a>
             <a href="#locations">Locations</a>
             <a href="#booking" class="btn-book">Reserve Chair</a>
         </div>
@@ -305,203 +424,221 @@
     <section class="hero">
         <div class="hero-text gsap-hero-text">
             <h1>The <br><span>Society</span><br> Standard.</h1>
-            <p>Dubai's premier destination for gentlemen. Precision grooming, exclusive atmosphere, and unmatched mastery.</p>
-            <a href="#booking" class="btn-book">Book Your Experience</a>
+            <p>Dubai's premier destination for gentlemen. Precision grooming, exclusive atmosphere, and unmatched mastery. Step into the society.</p>
+            <a href="#booking" class="btn-solid">Book Your Experience</a>
         </div>
         
-        <div class="hero-videos">
-            <div class="video-wrapper vid-1 gsap-vid-1">
+        <div class="hero-visuals">
+            <div class="video-wrapper gsap-vid-1">
                 <video autoplay muted loop playsinline>
                     <source src="bs1.mp4" type="video/mp4">
-                </video>
-            </div>
-            <div class="video-wrapper vid-2 gsap-vid-2">
-                <video autoplay muted loop playsinline>
-                    <source src="bs2.mp4?width=720&hash=8b584ebbc4eb8e3f421f14ec042b78ce13b632fa" type="video/mp4">
                 </video>
             </div>
         </div>
     </section>
 
     <section id="services" class="services">
-        <div class="services-header gsap-fade-up">
-            <h2>Our Services</h2>
-            <p style="color: #777; font-family: 'Montserrat';">Tailored grooming for the modern gentleman.</p>
+        <div class="section-header gsap-fade-up">
+            <h2>Our <span>Services</span></h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem; letter-spacing: 1px;">Tailored grooming for the modern gentleman.</p>
         </div>
-        <div class="services-grid">
-            <div class="service-card gsap-service">
-                <h3>Haircut</h3>
-                <p>Precision cuts, skin fades, and classic styling tailored to your head shape and personal aesthetic.</p>
+        
+        <div class="services-list">
+            <div class="service-row gsap-row">
+                <h3 class="serif">Haircut and styling</h3>
+                <p>Precision cuts, modern skin fades, and classic styling tailored exclusively to your head shape and personal aesthetic.</p>
             </div>
-            <div class="service-card gsap-service">
-                <h3>Beard Trim</h3>
-                <p>Expert sculpting, lining, and hot towel treatments to keep your facial hair looking sharp and healthy.</p>
+            
+            <div class="service-row gsap-row">
+                <h3 class="serif">Beard trimming</h3>
+                <p>Expert sculpting, sharp lining, and premium hot towel treatments to keep your facial hair looking pristine and healthy.</p>
             </div>
-            <div class="service-card gsap-service">
-                <h3>Facials</h3>
-                <p>Deep cleansing, exfoliation, and hydration treatments designed specifically for men's skin.</p>
+
+            <div class="service-row gsap-row">
+                <h3 class="serif">Facials</h3>
+                <p>Deep cleansing, rigorous exfoliation, and hydration treatments engineered specifically for men's skin to rejuvenate your look.</p>
             </div>
-            <div class="service-card gsap-service">
-                <h3>Manicure & Pedicure</h3>
-                <p>Detailed nail care, cuticle work, and hand/foot hydration for a completely polished look.</p>
+
+            <div class="service-row gsap-row">
+                <h3 class="serif">Manicure and pedicure</h3>
+                <p>Detailed nail care, precise cuticle work, and intense hand and foot hydration for a completely polished, professional finish.</p>
             </div>
-            <div class="service-card gsap-service">
-                <h3>Threading & Waxing</h3>
-                <p>Precise hair removal for eyebrows, ears, and nose to ensure clean lines and a flawless finish.</p>
-            </div>
-            <div class="service-card gsap-service">
-                <h3>Massages</h3>
-                <p>Relieve tension and stress with our targeted head, neck, and shoulder massage treatments.</p>
+
+            <div class="service-row gsap-row">
+                <h3 class="serif">Massages</h3>
+                <p>Relieve tension and daily stress with our targeted head, neck, and shoulder massage treatments delivered by experts.</p>
             </div>
         </div>
     </section>
 
-    <section id="gallery" class="gallery">
-        <div class="services-header gsap-fade-up">
-            <h2>The Craft</h2>
-        </div>
-        <div class="grid">
-            <div class="grid-item gsap-gallery">
-                <img src="https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/5ea6f8e4-3990-432f-a144-17e4212adf69.png" alt="Craft">
-            </div>
-            <div class="grid-item gsap-gallery">
-                <img src="https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/c5ae4131-e8bf-4ca5-8f48-98d4e485b0b3.png" alt="Craft">
-            </div>
-            <div class="grid-item gsap-gallery">
-                <img src="https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/0f639924-fef6-4889-a8de-a1d4758c4f34.png" alt="Craft">
-            </div>
-            <div class="grid-item gsap-gallery">
-                <img src="https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/b47c4fdb-e5ea-4d19-95c3-ba904b1ef328.png" alt="Craft">
-            </div>
+    <section id="vibe" class="video-banner">
+        <video class="parallax-video" autoplay muted loop playsinline>
+            <source src="bs2.mp4?width=720&hash=8b584ebbc4eb8e3f421f14ec042b78ce13b632fa" type="video/mp4">
+        </video>
+        <div class="video-banner-content gsap-fade-up">
+            <h2>Mastery in Motion</h2>
         </div>
     </section>
 
-    <section id="locations" class="locations" style="background: var(--bg-color);">
-        <div class="services-header gsap-fade-up">
-            <h2>Societies</h2>
+    <section id="locations" class="locations">
+        <div class="section-header gsap-fade-up">
+            <h2>The <span>Societies</span></h2>
         </div>
-        <div class="location-cards">
-            <div class="card gsap-loc">
-                <h3>Al Warqa</h3>
-                <p>Al Warqa 1, Dubai</p>
-                <p style="color: var(--accent); margin-top: 1rem;">+971 50 526 8577</p>
+        <div class="location-grid">
+            
+            <div class="location-card gsap-loc">
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3608.6816047701416!2d55.4055271!3d25.2139423!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f61627027114f%3A0xe46aecb2d9e27275!2sAl%20Warqa%201%20-%20Dubai!5e0!3m2!1sen!2sae!4v1700000000000!5m2!1sen!2sae" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="location-info">
+                    <h3 class="serif">Al Warqa</h3>
+                    <p>Al Warqa 1, Dubai, UAE</p>
+                    <p class="phone">+971 50 526 8577</p>
+                </div>
             </div>
-            <div class="card gsap-loc">
-                <h3>Al Qusais</h3>
-                <p>13 Baghdad Street</p>
-                <p style="color: var(--accent); margin-top: 1rem;">+971 52 808 9921</p>
+
+            <div class="location-card gsap-loc">
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.729780517581!2d55.378036!3d25.279712!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5c123456789%3A0x123456789abcdef!2sBaghdad%20Street%2C%20Al%20Qusais%201%20-%20Dubai!5e0!3m2!1sen!2sae!4v1700000000000!5m2!1sen!2sae" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="location-info">
+                    <h3 class="serif">Al Qusais</h3>
+                    <p>13 Baghdad Street, Al Qusais 1, Dubai</p>
+                    <p class="phone">+971 52 808 9921</p>
+                </div>
             </div>
+
+        </div>
+    </section>
+
+    <section id="booking" class="booking-cta">
+        <div class="gsap-fade-up">
+            <h2 class="serif">Upgrade Your Look.</h2>
+            <p>Secure your appointment today. Experience the distinct atmosphere, the precision craft, and the society standard.</p>
+            <a href="#" class="btn-solid" style="margin-top: 1rem;">Reserve Your Chair</a>
         </div>
     </section>
 
     <footer>
-        <img src="https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/ba607253-3ecb-4387-b434-f6c6d05c221d.png" alt="Logo" style="height: 60px; opacity: 0.3; margin-bottom: 2rem;">
-        <p style="color: #444; font-size: 0.8rem; letter-spacing: 2px;">&copy; 2026 BARBER SOCIETY DUBAI. ALL RIGHTS RESERVED.</p>
+        <img src="https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/ba607253-3ecb-4387-b434-f6c6d05c221d.png" alt="Logo">
+        <p style="color: #555; font-size: 0.8rem; letter-spacing: 2px;">© 2026 BARBER SOCIETY DUBAI. ALL RIGHTS RESERVED.</p>
     </footer>
 
     <script>
+        // 1. INITIALIZE LENIS FOR BUTTERY SMOOTH SCROLLING
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
+            direction: 'vertical', 
+            gestureDirection: 'vertical', 
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        // Sync Lenis with GSAP ScrollTrigger
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+
         gsap.registerPlugin(ScrollTrigger);
 
-        // Hero Timeline
+        // 2. HERO ANIMATIONS (Ultra-smooth Easings)
         const tl = gsap.timeline();
         
         tl.from('.gsap-hero-text h1', {
-            y: 100,
+            y: 50,
             opacity: 0,
-            duration: 1.2,
-            ease: "power4.out",
-            skewY: 5
+            duration: 1.5,
+            ease: "expo.out",
+            skewY: 2
         })
         .from('.gsap-hero-text p', {
-            y: 20,
+            y: 30,
             opacity: 0,
-            duration: 0.8,
-            ease: "power3.out"
-        }, "-=0.8")
-        .from('.gsap-hero-text .btn-book', {
-            y: 20,
+            duration: 1.2,
+            ease: "expo.out"
+        }, "-=1.1")
+        .from('.gsap-hero-text .btn-solid', {
+            y: 30,
             opacity: 0,
-            duration: 0.8,
-            ease: "power3.out"
-        }, "-=0.6")
-        .from('.gsap-vid-1', {
-            x: -100,
-            y: 50,
-            rotation: -15,
-            opacity: 0,
-            duration: 1.5,
-            ease: "power3.out"
+            duration: 1.2,
+            ease: "expo.out"
         }, "-=1")
-        .from('.gsap-vid-2', {
-            x: 100,
-            y: -50,
-            rotation: 15,
+        .from('.gsap-vid-1', {
+            y: 60,
             opacity: 0,
-            duration: 1.5,
-            ease: "power3.out"
-        }, "-=1.2");
+            duration: 1.8,
+            ease: "expo.out"
+        }, "-=1.5");
 
-        // Hover Effect for Videos
-        const vid1 = document.querySelector('.vid-1');
-        const vid2 = document.querySelector('.vid-2');
-
-        vid1.addEventListener('mouseenter', () => gsap.to(vid1, {scale: 1.05, zIndex: 10, duration: 0.4}));
-        vid1.addEventListener('mouseleave', () => gsap.to(vid1, {scale: 1, zIndex: 2, duration: 0.4}));
-        
-        vid2.addEventListener('mouseenter', () => gsap.to(vid2, {scale: 1.05, zIndex: 10, duration: 0.4}));
-        vid2.addEventListener('mouseleave', () => gsap.to(vid2, {scale: 1, zIndex: 1, duration: 0.4}));
+        // 3. SCROLLTRIGGER ANIMATIONS
 
         // General Fade Up Headers
         gsap.utils.toArray('.gsap-fade-up').forEach(header => {
             gsap.from(header, {
                 scrollTrigger: {
                     trigger: header,
-                    start: 'top 80%'
+                    start: 'top 85%'
                 },
-                y: 40,
+                y: 50,
                 opacity: 0,
-                duration: 1,
-                ease: "power3.out"
+                duration: 1.2,
+                ease: "expo.out"
             });
         });
 
-        // Services Stagger
-        gsap.from('.gsap-service', {
+        // Services Rows Stagger
+        gsap.from('.gsap-row', {
             scrollTrigger: {
-                trigger: '.services-grid',
-                start: 'top 75%'
+                trigger: '.services-list',
+                start: 'top 80%'
+            },
+            y: 40,
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: "power3.out"
+        });
+
+        // Location Cards Stagger
+        gsap.from('.gsap-loc', {
+            scrollTrigger: {
+                trigger: '.location-grid',
+                start: 'top 85%'
             },
             y: 50,
             opacity: 0,
-            duration: 0.8,
-            stagger: 0.15,
-            ease: "back.out(1.2)"
-        });
-
-        // Gallery Stagger
-        gsap.from('.gsap-gallery', {
-            scrollTrigger: {
-                trigger: '.grid',
-                start: 'top 75%'
-            },
-            scale: 0.9,
-            opacity: 0,
-            duration: 1,
-            stagger: 0.1,
-            ease: "power2.out"
-        });
-
-        // Location Cards
-        gsap.from('.gsap-loc', {
-            scrollTrigger: {
-                trigger: '.location-cards',
-                start: 'top 80%'
-            },
-            y: 30,
-            opacity: 0,
-            duration: 1,
+            duration: 1.5,
             stagger: 0.2,
-            ease: "power3.out"
+            ease: "expo.out"
+        });
+
+        // Parallax Effect for Banner Video
+        gsap.to('.parallax-video', {
+            yPercent: 30,
+            ease: "none",
+            scrollTrigger: {
+                trigger: ".video-banner",
+                start: "top bottom", 
+                end: "bottom top",
+                scrub: true
+            }
+        });
+
+        // Nav Hide/Show on Scroll for a cleaner feel
+        let lastScrollY = window.scrollY;
+        const nav = document.querySelector('nav');
+        
+        window.addEventListener('scroll', () => {
+            if (lastScrollY < window.scrollY && window.scrollY > 100) {
+                nav.style.transform = 'translateY(-100%)';
+            } else {
+                nav.style.transform = 'translateY(0)';
+            }
+            lastScrollY = window.scrollY;
         });
     </script>
 </body>
